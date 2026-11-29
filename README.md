@@ -5,10 +5,8 @@
   <img src="Img/Logotipo circular del compilador SlimC.png" alt="SlimC Compiler Logo" width="350">
 </div>
 
-**Analizador léxico, sintáctico y semántico para un subconjunto del lenguaje C**
 
-> Este proyecto corresponde a la **Actividad Integradora Final · Materia de Compiladores** . Su desarrollo busca aplicar los conceptos de análisis léxico, sintáctico y semántico mediante el uso de Flex y Bison.
-</div>
+>  **Actividad Integradora Final · Hands-On 5** 
 
 ---
 
@@ -56,7 +54,7 @@ Necesitas **Flex**, **Bison**, **g++** y **Make**.
  
 | Sistema | Instalación |
 |---------|-------------|
-| Ubuntu / Debian / WSL | `sudo apt update && sudo apt install flex bison g++ make` |
+| Ubuntu / Debian / WSL | ` sudo apt install flex bison g++ make` |
 | macOS | `xcode-select --install` y `brew install flex bison` |
 | Windows | [win_flex_bison](https://github.com/lexxmark/winflexbison) y [MinGW-w64](https://www.mingw-w64.org/) (`g++`) |
  
@@ -155,7 +153,6 @@ SlimC Compiler
 | `tabla_simbolos.h` | Declara las estructuras y funciones de la tabla de símbolos. |
 | `tabla_simbolos.cpp` | Implementa la funcionalidad de la tabla de símbolos. |
 | `Makefile` | Automatiza el proceso de compilación. |
-| `tests/` | Programas utilizados para probar el analizador. |
 
 ---
 
@@ -190,12 +187,5 @@ Los archivos de prueba están en la carpeta `tests/`. Incluyen programas válido
 | **Make** | Automatización de la compilación mediante el `Makefile`. |
 
 ---
-
-
-<div align="center">
-
-**SlimC Compiler** · Proyecto académico
-
-*Análisis, validación y detección de errores en un subconjunto de C.*
 
 </div>
