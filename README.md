@@ -8,6 +8,8 @@
 
 >  **Actividad Integradora Final · Hands-On 5** 
 
+</div>
+
 ---
 
 ## Equipo de desarrollo
@@ -54,7 +56,7 @@ Necesitas **Flex**, **Bison**, **g++** y **Make**.
  
 | Sistema | Instalación |
 |---------|-------------|
-| Ubuntu / Debian / WSL | ` sudo apt install flex bison g++ make` |
+| Debian / Fedora| `sudo <apt\|dnf> install flex bison g++ make` |
 | macOS | `xcode-select --install` y `brew install flex bison` |
 | Windows | [win_flex_bison](https://github.com/lexxmark/winflexbison) y [MinGW-w64](https://www.mingw-w64.org/) (`g++`) |
  
