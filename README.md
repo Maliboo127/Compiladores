@@ -101,15 +101,7 @@ g++ -std=c++11 -o slimc parser.tab.cpp lex.yy.cpp tabla_simbolos.cpp
  
 Al terminar, el analizador imprime la **tabla de símbolos** y un **resumen de errores** (léxicos, sintácticos y semánticos) con su número de línea. El programa devuelve código de salida `0` si no hay errores y `1` si encontró alguno.
  
-### 4. Casos de prueba extra
- 
-```bash
-./slimc tests/extra_valido.c          # código válido adicional
-./slimc tests/errores_extra.c         # errores léxicos y sintácticos
-./slimc tests/errores_semanticos2.c   # más errores semánticos
-```
- 
-### 5. Limpiar archivos generados
+### 4. Limpiar archivos generados
  
 ```bash
 make clean
@@ -146,12 +138,6 @@ El resultado es la validación de la estructura y coherencia semántica del cód
 
 ```text
 SlimC Compiler
-├── tests/
-│   ├── correcto.c
-│   ├── extra_valido.c
-│   ├── errores.c
-│   ├── errores_extra.c
-│   └── errores_semanticos2.c
 ├── lexer.l
 ├── parser.y
 ├── tabla_simbolos.cpp
@@ -180,10 +166,7 @@ Los archivos de prueba están en la carpeta `tests/`. Incluyen programas válido
 | Archivo | Propósito |
 |---------|-----------|
 | `correcto.c` | Caso válido que integra las estructuras principales del subconjunto de C. |
-| `extra_valido.c` | Caso adicional de código válido. |
 | `errores.c` | Caso con errores. |
-| `errores_extra.c` | Caso adicional para la detección de errores. |
-| `errores_semanticos2.c` | Caso enfocado en errores semánticos. |
 
 **Los casos permiten comprobar, entre otros aspectos:**
 
