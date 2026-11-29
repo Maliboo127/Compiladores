@@ -2,7 +2,7 @@
 
 # 🖥️ SlimC Compiler
 <div align="center">
-  <img src="logo.png" alt="SlimC Compiler Logo" width="300">
+  <img src="Img/Logotipo circular del compilador SlimC.png" alt="SlimC Compiler Logo" width="350">
 </div>
 
 **Analizador léxico, sintáctico y semántico para un subconjunto del lenguaje C**
