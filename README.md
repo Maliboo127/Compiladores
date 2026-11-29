@@ -1,55 +1,43 @@
 <div align="center">
 
 # 🖥️ SlimC Compiler
+<div align="center">
+  <img src="logo.png" alt="SlimC Compiler Logo" width="300">
+</div>
 
 **Analizador léxico, sintáctico y semántico para un subconjunto del lenguaje C**
 
-*Proyecto final · Materia de Compiladores*
-
+> Este proyecto corresponde a la **Actividad Integradora Final · Materia de Compiladores** . Su desarrollo busca aplicar los conceptos de análisis léxico, sintáctico y semántico mediante el uso de Flex y Bison.
 </div>
 
 ---
 
 ## 👥 Equipo de desarrollo
 
-| # | Nombre completo | Código | Correo institucional |
-|:-:|-----------------|:------:|----------------------|
-| 1 | Arreola Reyes, Fernando de Jesús | _000000000_ | _correo@alumnos.udg.mx_ | 
-| 2 | Carlos Muro, Alberto de Jesús | _000000000_ | _correo@alumnos.udg.mx_ | 
-| 3 | De Alba Anaya, Santiago | _000000000_ | _correo@alumnos.udg.mx_ | 
-| 4 | Sandoval García, Marlene Ximena | _219511456_ | _marlene.sandoval5114@alumnos.udg.mx_ | 
+| # | Nombre completo | Código | 
+|:-:|-----------------|:------:|
+| 1 | Arreola Reyes, Fernando de Jesús | _219524736_ | 
+| 2 | Carlos Muro, Alberto de Jesús | _213543097_ |  
+| 3 | De Alba Anaya, Santiago | _220081996_ |
+| 4 | Sandoval García, Marlene Ximena | _219511456_ | 
 
 ---
 
-## 📑 Contenido
-
-- [Equipo de desarrollo](#-equipo-de-desarrollo)
-- [Descripción](#-descripción)
-- [Objetivo](#-objetivo)
-- [Funcionalidades](#️-funcionalidades)
-- [Flujo de análisis](#-flujo-de-análisis)
-- [Estructura del proyecto](#-estructura-del-proyecto)
-- [Pruebas](#-pruebas)
-- [Tecnologías y herramientas](#-tecnologías-y-herramientas)
-- [Contexto académico](#-contexto-académico)
-
----
-
-## 📌 Descripción
+## Descripción
 
 **SlimC Compiler** es un compilador ligero (*light compiler*) diseñado para analizar un subconjunto del lenguaje C. Utiliza **Flex** y **Bison** para integrar las tres primeras fases del proceso de compilación:
 
 | Fase | Qué hace |
 |------|----------|
-| 🔎 **Análisis léxico** | Reconoce tokens, palabras reservadas, operadores, literales, directivas de preprocesador y comentarios. |
-| 🌳 **Análisis sintáctico** | Valida la estructura del programa mediante reglas gramaticales: declaraciones, funciones y sentencias selectivas e iterativas. |
-| 🧠 **Análisis semántico** | Revisa ámbitos, tipos de datos, aridad de funciones, constantes y tabla de símbolos. |
+| **Análisis léxico** | Reconoce tokens, palabras reservadas, operadores, literales, directivas de preprocesador y comentarios. |
+| **Análisis sintáctico** | Valida la estructura del programa mediante reglas gramaticales: declaraciones, funciones y sentencias selectivas e iterativas. |
+| **Análisis semántico** | Revisa ámbitos, tipos de datos, aridad de funciones, constantes y tabla de símbolos. |
 
 > **Alcance:** el proyecto se enfoca exclusivamente en el *front-end* del compilador. No contempla la generación de código objeto.
 
 ---
 
-## 🎯 Objetivo
+## Objetivo
 
 Extender y consolidar un analizador para un subconjunto de C, capaz de:
 
@@ -60,19 +48,18 @@ Extender y consolidar un analizador para un subconjunto de C, capaz de:
 
 ---
 
-## ⚙️ Funcionalidades
+## Funcionalidades
 
-### 1. 🔎 Análisis léxico
+### 1. Análisis léxico
 
 - Directivas `#include` y `#define`.
 - Palabras reservadas y tipos de datos: `int`, `double`, `const`, `main`, `return`.
 - Identificadores y literales enteros, flotantes y de cadena.
 - Operadores aritméticos, relacionales y lógicos.
 - Delimitadores y símbolos del lenguaje.
-- Comentarios de una línea (`//`) y multilínea (`/* ... */`).
 - Seguimiento del número de línea mediante `yylineno`.
 
-### 2. 🌳 Análisis sintáctico
+### 2. Análisis sintáctico
 
 - Inclusión de librerías y definición de macros.
 - Declaración de constantes globales tipadas.
@@ -85,7 +72,7 @@ Extender y consolidar un analizador para un subconjunto de C, capaz de:
 - Estructuras iterativas: `while` o `for`.
 - Recuperación de errores sintácticos para continuar el análisis y reportar múltiples fallos.
 
-### 3. 🧠 Análisis semántico y tabla de símbolos
+### 3. Análisis semántico y tabla de símbolos
 
 - Detección de variables no declaradas o fuera de ámbito.
 - Validación de la cantidad de argumentos en llamadas a funciones.
@@ -98,13 +85,13 @@ Extender y consolidar un analizador para un subconjunto de C, capaz de:
 
 ---
 
-## 🔄 Flujo de análisis
+## Flujo de análisis
 
 ```mermaid
 flowchart TD
-    A(["📄 Código fuente (.c)"]) --> B["🔎 <b>Análisis léxico</b><br/>Flex · lexer.l<br/><i>tokens y número de línea</i>"]
-    B -->|flujo de tokens| C["🌳 <b>Análisis sintáctico</b><br/>Bison · parser.y<br/><i>gramática y recuperación de errores</i>"]
-    C -->|estructura válida| D["🧠 <b>Análisis semántico</b><br/>Tabla de símbolos<br/><i>ámbitos, tipos y aridad</i>"]
+    A(["📄 Código fuente (.c)"]) --> B[" <b>Análisis léxico</b><br/>Flex · lexer.l<br/><i>tokens y número de línea</i>"]
+    B -->|flujo de tokens| C[" <b>Análisis sintáctico</b><br/>Bison · parser.y<br/><i>gramática y recuperación de errores</i>"]
+    C -->|estructura válida| D[" <b>Análisis semántico</b><br/>Tabla de símbolos<br/><i>ámbitos, tipos y aridad</i>"]
     D --> E(["📋 Reporte de análisis y errores"])
 
     classDef source fill:#E8F0FE,stroke:#4285F4,stroke-width:2px,color:#1a1a1a;
@@ -155,17 +142,17 @@ proyecto-final-slimc-cpp
 
 ---
 
-## 🧪 Pruebas
+## Pruebas
 
 Los archivos de prueba están en la carpeta `tests/`. Incluyen programas válidos y programas con errores para comprobar el comportamiento del analizador.
 
 | Archivo | Propósito |
 |---------|-----------|
-| `correcto.c` | ✅ Caso válido que integra las estructuras principales del subconjunto de C. |
-| `extra_valido.c` | ✅ Caso adicional de código válido. |
-| `errores.c` | ❌ Caso con errores. |
-| `errores_extra.c` | ❌ Caso adicional para la detección de errores. |
-| `errores_semanticos2.c` | ❌ Caso enfocado en errores semánticos. |
+| `correcto.c` | Caso válido que integra las estructuras principales del subconjunto de C. |
+| `extra_valido.c` | Caso adicional de código válido. |
+| `errores.c` | Caso con errores. |
+| `errores_extra.c` | Caso adicional para la detección de errores. |
+| `errores_semanticos2.c` | Caso enfocado en errores semánticos. |
 
 **Los casos permiten comprobar, entre otros aspectos:**
 
@@ -178,7 +165,7 @@ Los archivos de prueba están en la carpeta `tests/`. Incluyen programas válido
 
 ---
 
-## 🧰 Tecnologías y herramientas
+## Tecnologías y herramientas
 
 | Tecnología | Uso |
 |------------|-----|
@@ -190,11 +177,6 @@ Los archivos de prueba están en la carpeta `tests/`. Incluyen programas válido
 
 ---
 
-## 📚 Contexto académico
-
-Este proyecto corresponde a la **Actividad Integradora Final** de la materia de Compiladores. Su desarrollo busca aplicar los conceptos de análisis léxico, sintáctico y semántico mediante el uso de Flex y Bison.
-
----
 
 <div align="center">
 
