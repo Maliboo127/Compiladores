@@ -48,41 +48,72 @@ Extender y consolidar un analizador para un subconjunto de C, capaz de:
 
 ---
 
-## Funcionalidades
-
-### 1. Análisis léxico
-
-- Directivas `#include` y `#define`.
-- Palabras reservadas y tipos de datos: `int`, `double`, `const`, `main`, `return`.
-- Identificadores y literales enteros, flotantes y de cadena.
-- Operadores aritméticos, relacionales y lógicos.
-- Delimitadores y símbolos del lenguaje.
-- Seguimiento del número de línea mediante `yylineno`.
-
-### 2. Análisis sintáctico
-
-- Inclusión de librerías y definición de macros.
-- Declaración de constantes globales tipadas.
-- Declaración y definición de funciones `int` y `double`.
-- Función principal `int main()`.
-- Declaración e inicialización de variables locales.
-- Llamadas a funciones como expresiones o sentencias.
-- Sentencias `return`.
-- Estructuras selectivas: `if` e `if-else`.
-- Estructuras iterativas: `while` o `for`.
-- Recuperación de errores sintácticos para continuar el análisis y reportar múltiples fallos.
-
-### 3. Análisis semántico y tabla de símbolos
-
-- Detección de variables no declaradas o fuera de ámbito.
-- Validación de la cantidad de argumentos en llamadas a funciones.
-- Compatibilidad de tipos (`int` y `double`).
-- Detección de redeclaraciones en un mismo ámbito.
-- Protección de constantes (`const`) y macros (`#define`).
-- Validación de variables y tipos usados en condiciones `if` y `while`.
-- Verificación de compatibilidad del tipo de retorno de las funciones.
-- Impresión de la tabla de símbolos y resumen de errores detectados.
-
+## Cómo ejecutarlo
+ 
+### 1. Requisitos
+ 
+Necesitas **Flex**, **Bison**, **g++** y **Make**.
+ 
+| Sistema | Instalación |
+|---------|-------------|
+| Ubuntu / Debian / WSL | `sudo apt update && sudo apt install flex bison g++ make` |
+| macOS | `xcode-select --install` y `brew install flex bison` |
+| Windows | [win_flex_bison](https://github.com/lexxmark/winflexbison) y [MinGW-w64](https://www.mingw-w64.org/) (`g++`) |
+ 
+### 2. Compilar y ejecutar
+ 
+**Linux / macOS / WSL**
+ 
+```bash
+# 1. Entra a la carpeta del proyecto
+cd "SlimC Compiler"
+ 
+# 2. Compila (genera el ejecutable ./slimc)
+make
+ 
+# 3. Analiza un programa válido (debe terminar en ACCEPT)
+./slimc correcto.c
+ 
+# 4. Analiza un programa con errores (reporta 7 errores semánticos)
+./slimc errores.c
+```
+ 
+Atajo para correr ambos casos de prueba de una vez:
+ 
+```bash
+make test
+```
+ 
+**Windows (PowerShell / CMD)**
+ 
+```bat
+win_bison -d -o parser.tab.cpp parser.y
+win_flex -o lex.yy.cpp lexer.l
+g++ -std=c++11 -o slimc parser.tab.cpp lex.yy.cpp tabla_simbolos.cpp
+.\slimc.exe correcto.c
+```
+ 
+### 3. Analizar tus propios archivos
+ 
+```bash
+./slimc ruta/al/programa.c
+```
+ 
+Al terminar, el analizador imprime la **tabla de símbolos** y un **resumen de errores** (léxicos, sintácticos y semánticos) con su número de línea. El programa devuelve código de salida `0` si no hay errores y `1` si encontró alguno.
+ 
+### 4. Casos de prueba extra
+ 
+```bash
+./slimc tests/extra_valido.c          # código válido adicional
+./slimc tests/errores_extra.c         # errores léxicos y sintácticos
+./slimc tests/errores_semanticos2.c   # más errores semánticos
+```
+ 
+### 5. Limpiar archivos generados
+ 
+```bash
+make clean
+```
 ---
 
 ## Flujo de análisis
@@ -114,7 +145,7 @@ El resultado es la validación de la estructura y coherencia semántica del cód
 ## 📁 Estructura del proyecto
 
 ```text
-proyecto-final-slimc-cpp
+SlimC Compiler
 ├── tests/
 │   ├── correcto.c
 │   ├── extra_valido.c
