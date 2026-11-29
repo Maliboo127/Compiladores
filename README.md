@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🖥️ SlimC Compiler
+# SlimC Compiler
 <div align="center">
   <img src="Img/Logotipo circular del compilador SlimC.png" alt="SlimC Compiler Logo" width="350">
 </div>
@@ -12,7 +12,7 @@
 
 ---
 
-## 👥 Equipo de desarrollo
+## Equipo de desarrollo
 
 | # | Nombre completo | Código | 
 |:-:|-----------------|:------:|
@@ -120,10 +120,10 @@ make clean
 
 ```mermaid
 flowchart TD
-    A(["📄 Código fuente (.c)"]) --> B[" <b>Análisis léxico</b><br/>Flex · lexer.l<br/><i>tokens y número de línea</i>"]
+    A([" Código fuente (.c)"]) --> B[" <b>Análisis léxico</b><br/>Flex · lexer.l<br/><i>tokens y número de línea</i>"]
     B -->|flujo de tokens| C[" <b>Análisis sintáctico</b><br/>Bison · parser.y<br/><i>gramática y recuperación de errores</i>"]
     C -->|estructura válida| D[" <b>Análisis semántico</b><br/>Tabla de símbolos<br/><i>ámbitos, tipos y aridad</i>"]
-    D --> E(["📋 Reporte de análisis y errores"])
+    D --> E([" Reporte de análisis y errores"])
 
     classDef source fill:#E8F0FE,stroke:#4285F4,stroke-width:2px,color:#1a1a1a;
     classDef lex fill:#FFF4E5,stroke:#F29900,stroke-width:2px,color:#1a1a1a;
@@ -142,7 +142,7 @@ El resultado es la validación de la estructura y coherencia semántica del cód
 
 ---
 
-## 📁 Estructura del proyecto
+## Estructura del proyecto
 
 ```text
 SlimC Compiler
